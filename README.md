@@ -67,6 +67,12 @@ _Note:_ If you run Flood for Transmission behind SSL and in Chrome you can also 
   - Type: Boolean e.g. `true` or `false`
 - `"COMMON_PATH"`
   - Type: Array of Strings e.g. `["/downloads/expeliarmus", "/downloads/lumos"]`
+- `"PIN_COMMON_PATHS"`
+  - Type: Boolean e.g. `true` or `false`
+  - Shows the common paths before the recent paths when selecting a path, or after them when `false`
+- `"RECENT_PATHS_COUNT"`
+  - Type: Number e.g. `10`
+  - The number of recent paths to show when selecting a path, these are the folders of the current torrents
 - `"COLUMNS"`
   - Type: Array of Objects e.g. `[{ label: "Name", width: 400, enabled: true }, { label: "Progress", width: 600 }, { label: "Ratio", width: 0, enabled: false }]`
   - Comments:
