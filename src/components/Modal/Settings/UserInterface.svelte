@@ -1,6 +1,7 @@
 <script>
   import Header from './Header.svelte';
   import Button from '~components/Button';
+  import Input from '~components/Input';
   import InputMultiple from '~components/InputMultiple';
   import Checkbox from '~components/Checkbox';
   import Select from '~components/Select';
@@ -9,6 +10,8 @@
     alerts,
     uiColumns,
     paths,
+    pinCommonPaths,
+    recentPathsCount,
     darkMode,
     switchSpeedColors,
     timeConfig,
@@ -20,6 +23,8 @@
 
   const newColumns = structuredClone($uiColumns);
   let newPaths = [...$paths];
+  let newPinCommonPaths = $pinCommonPaths;
+  let newRecentPathsCount = $recentPathsCount;
   let newSwitchSpeedColors = $switchSpeedColors;
   let newTimeConfig = $timeConfig;
   let newTableHeaderConfig = $tableHeaderConfig;
@@ -37,6 +42,8 @@
     try {
       uiColumns.set(newColumns);
       paths.set(newPaths);
+      pinCommonPaths.set(newPinCommonPaths);
+      recentPathsCount.set(newRecentPathsCount);
       switchSpeedColors.set(newSwitchSpeedColors);
       timeConfig.set(newTimeConfig);
       tableHeaderConfig.set(newTableHeaderConfig);
@@ -106,11 +113,35 @@
 
   <div class="list">
     <Checkbox
+      label="Common paths are pinned before recent paths"
+      hint="Will show the recent paths first and the common paths after them when disabled"
+      bind:checked={newPinCommonPaths}
+    />
+  </div>
+
+  <div class="list">
+    <Checkbox
       label="Show disk usage"
       hint="Shows disk usage in the sidepanel based on the common paths"
       bind:checked={newDiskUsage}
     />
   </div>
+
+  <Header text="Recent paths" />
+  <p class="hint">
+    The folders of your current torrents will also be shown behind the
+    magnifier, starting with the folder you last added a torrent to.
+  </p>
+  <Input
+    type="number"
+    label="Number of recent paths"
+    hint="Set to 0 to only show the common paths"
+    bind:value={newRecentPathsCount}
+    min="0"
+    step="1"
+    validationMessage="Number of recent paths must be a whole number of 0 or more."
+    required
+  />
 
   <Header text="Torrent Columns" />
   <div class="list">
