@@ -27,7 +27,7 @@ function createPathStore() {
   return {
     subscribe,
     set(value) {
-      set(value);
+      set(cleanValue(value));
       storeValue(value);
     },
     update,
