@@ -1,5 +1,5 @@
 <script>
-  import { paths, modals, contextMenu } from '~helpers/stores';
+  import { pathGroups, modals, contextMenu } from '~helpers/stores';
   import { Settings } from '~components/Modal';
 
   export let onPathSelect;
@@ -15,12 +15,13 @@
   }
 </script>
 
-{#if $paths.length}
-  {#each $paths as path (path)}
-    <li on:click={onItemClick(onPathSelect, [path])}>{path}</li>
+{#each $pathGroups as group, index (index)}
+  {#if index > 0}<hr />{/if}
+  {#each group as path (path)}
+    <li on:click={() => onItemClick(onPathSelect, [path])}>{path}</li>
   {/each}
 {:else}
   <li on:click={onFallbackClick}>
-    No common paths configured yet, click here to add some.
+    No paths to show yet, click here to add common paths.
   </li>
-{/if}
+{/each}

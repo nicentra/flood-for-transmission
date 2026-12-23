@@ -4,6 +4,8 @@
     "NOTATION_24H": true,
     "WRAP_HEADER": false,
     "COMMON_PATH": [],
+    "PIN_COMMON_PATHS": true,
+    "RECENT_PATHS_COUNT": 10,
     "COLUMNS": [
         { "label": "Name", "width": 600, "enabled": true },
         { "label": "Progress", "width": 300, "enabled": true },
